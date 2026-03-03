@@ -22,82 +22,186 @@ export const BRANDING_STRIP = [
   { label: 'Pan India Distribution', icon: 'map' },
 ] as const;
 
+const LONG_FULLSCAPE_PAGES = ['56', '60', '64', '120', '136', '144', '152', '240', '288'];
+const KING_PAGES = ['136', '144', '152'];
+const SHORT_COLLEGE_PAGES = ['56', '64', '136', '144', '152'];
+
+function product(
+  id: string,
+  name: string,
+  description: string,
+  fullDescription: string,
+  pages: string[]
+): Product {
+  return {
+    id,
+    name,
+    description,
+    image: PLACEHOLDER_IMAGE,
+    fullDescription,
+    variants: { pages },
+  };
+}
+
 export const FEATURED_PRODUCTS: Product[] = [
   {
-    id: '1',
-    name: 'Classic A4 Notebook',
-    description: 'Premium quality ruled notebooks for students and professionals.',
+    id: 'long-fullscape-ruled',
+    name: 'Long Size Notebook (Fullscape) - Ruled',
+    description: 'Fullscape ruled notebooks. Available in multiple page counts.',
     image: PLACEHOLDER_IMAGE,
   },
   {
-    id: '2',
-    name: 'Spiral Bound Diary',
-    description: 'Durable spiral binding for easy page turning.',
+    id: 'king-ruled',
+    name: 'King Size Notebook - Ruled',
+    description: 'King size ruled notebooks for students and professionals.',
     image: PLACEHOLDER_IMAGE,
   },
   {
-    id: '3',
-    name: 'Executive Journal',
-    description: 'Elegant hardcover for corporate use.',
+    id: 'short-college-maths',
+    name: 'Short Size Notebook (College Special) - Maths',
+    description: 'College special maths notebooks. Multiple page options.',
     image: PLACEHOLDER_IMAGE,
   },
 ];
 
 export const ALL_PRODUCTS: Product[] = [
+  // Long Size Notebook (Fullscape)
+  product(
+    'long-fullscape-unruled',
+    'Long Size Notebook (Fullscape) - Unruled',
+    'Fullscape unruled notebooks. Available in 56 to 288 pages.',
+    'Premium long size (Fullscape) unruled notebooks. Ideal for sketching, drafting and free-form note-taking. Available in the page counts listed.',
+    LONG_FULLSCAPE_PAGES
+  ),
+  product(
+    'long-fullscape-ruled',
+    'Long Size Notebook (Fullscape) - Ruled',
+    'Fullscape ruled notebooks. Multiple page options.',
+    'Long size (Fullscape) ruled notebooks for students and professionals. Quality paper, clear ruling. Available in the page counts listed.',
+    LONG_FULLSCAPE_PAGES
+  ),
+  product(
+    'long-fullscape-accountancy',
+    'Long Size Notebook (Fullscape) - Accountancy',
+    'Fullscape accountancy notebooks. 56 to 288 pages.',
+    'Accountancy format long size (Fullscape) notebooks for accounts and ledger use. Available in the page counts listed.',
+    LONG_FULLSCAPE_PAGES
+  ),
+  product(
+    'long-fullscape-margin-unruled',
+    'Long Size Notebook (Fullscape) - Margin Unruled',
+    'Fullscape margin unruled notebooks. Multiple page counts.',
+    'Long size (Fullscape) margin unruled notebooks. Unruled writing area with margin. Available in the page counts listed.',
+    LONG_FULLSCAPE_PAGES
+  ),
+  // King Size Notebook
+  product(
+    'king-unruled',
+    'King Size Notebook - Unruled',
+    'King size unruled notebooks. 136, 144 or 152 pages.',
+    'King size unruled notebooks for versatile use. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  product(
+    'king-ruled',
+    'King Size Notebook - Ruled',
+    'King size ruled notebooks. 136, 144, 152 pages.',
+    'King size ruled notebooks. Popular for school and college. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  product(
+    'king-2-line',
+    'King Size Notebook - 2 Line',
+    'King size 2-line notebooks. 136, 144, 152 pages.',
+    'King size 2-line format notebooks. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  product(
+    'king-4-line',
+    'King Size Notebook - 4 Line',
+    'King size 4-line notebooks. 136, 144, 152 pages.',
+    'King size 4-line format notebooks. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  product(
+    'king-maths',
+    'King Size Notebook - Maths',
+    'King size maths notebooks. 136, 144, 152 pages.',
+    'King size maths grid notebooks. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  product(
+    'king-science',
+    'King Size Notebook - Science',
+    'King size science notebooks. 136, 144, 152 pages.',
+    'King size science format notebooks. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  product(
+    'king-checked',
+    'King Size Notebook - Checked / Square',
+    'King size checked notebooks. 136, 144, 152 pages.',
+    'King size checked (square grid) notebooks. Available in 136, 144 and 152 pages.',
+    KING_PAGES
+  ),
+  // Short Size Notebook (College Special)
+  product(
+    'short-college-unruled',
+    'Short Size Notebook (College Special) - Unruled',
+    'College special unruled. 56, 64, 136, 144, 152 pages.',
+    'Short size (College Special) unruled notebooks. Available in 56, 64, 136, 144 and 152 pages.',
+    SHORT_COLLEGE_PAGES
+  ),
+  product(
+    'short-college-ruled',
+    'Short Size Notebook (College Special) - Ruled',
+    'College special ruled. Multiple page options.',
+    'Short size (College Special) ruled notebooks. Available in 56, 64, 136, 144 and 152 pages.',
+    SHORT_COLLEGE_PAGES
+  ),
+  product(
+    'short-college-2-line',
+    'Short Size Notebook (College Special) - 2 Line',
+    'College special 2-line. 56, 64, 136, 144, 152 pages.',
+    'Short size (College Special) 2-line notebooks. Available in the page counts listed.',
+    SHORT_COLLEGE_PAGES
+  ),
+  product(
+    'short-college-4-line',
+    'Short Size Notebook (College Special) - 4 Line',
+    'College special 4-line. 56, 64, 136, 144, 152 pages.',
+    'Short size (College Special) 4-line notebooks. Available in the page counts listed.',
+    SHORT_COLLEGE_PAGES
+  ),
+  product(
+    'short-college-maths',
+    'Short Size Notebook (College Special) - Maths',
+    'College special maths. 56, 64, 136, 144, 152 pages.',
+    'Short size (College Special) maths grid notebooks. Available in the page counts listed.',
+    SHORT_COLLEGE_PAGES
+  ),
+  product(
+    'short-college-science',
+    'Short Size Notebook (College Special) - Science',
+    'College special science. 56, 64, 136, 144, 152 pages.',
+    'Short size (College Special) science format notebooks. Available in the page counts listed.',
+    SHORT_COLLEGE_PAGES
+  ),
+  product(
+    'short-college-checked',
+    'Short Size Notebook (College Special) - Checked / Square',
+    'College special checked. 56, 64, 136, 144, 152 pages.',
+    'Short size (College Special) checked (square grid) notebooks. Available in the page counts listed.',
+    SHORT_COLLEGE_PAGES
+  ),
+  // Special Products
   {
-    id: '1',
-    name: 'Classic A4 Notebook',
-    description: 'Premium quality ruled notebooks for students and professionals.',
+    id: 'special-account-books',
+    name: 'Account Books',
+    description: 'Account books for ledger and record-keeping.',
     image: PLACEHOLDER_IMAGE,
     fullDescription:
-      'Our flagship A4 notebook features 80 GSM paper, smooth ruling, and a sturdy cover. Ideal for students, teachers, and office use. Available in multiple page counts and binding options.',
-    variants: {
-      sizes: ['A4', 'A5'],
-      pages: ['100', '200', '300'],
-      bindingTypes: ['Spiral', 'Softcover', 'Hardcover'],
-    },
-  },
-  {
-    id: '2',
-    name: 'Spiral Bound Diary',
-    description: 'Durable spiral binding for easy page turning.',
-    image: PLACEHOLDER_IMAGE,
-    fullDescription:
-      'Perfect for daily planning and note-taking. The spiral binding allows the notebook to lie flat and pages turn effortlessly.',
-    variants: {
-      sizes: ['A4', 'A5'],
-      pages: ['100', '200'],
-      bindingTypes: ['Spiral'],
-    },
-  },
-  {
-    id: '3',
-    name: 'Executive Journal',
-    description: 'Elegant hardcover for corporate use.',
-    image: PLACEHOLDER_IMAGE,
-    fullDescription:
-      'A premium hardcover journal designed for executives and professionals. Features high-quality paper and refined finish.',
-    variants: {
-      sizes: ['A4', 'A5'],
-      pages: ['200', '300'],
-      bindingTypes: ['Hardcover'],
-    },
-  },
-  {
-    id: '4',
-    name: 'School Exercise Book',
-    description: 'Affordable notebooks for schools and institutions.',
-    image: PLACEHOLDER_IMAGE,
-    fullDescription:
-      'Cost-effective exercise books meeting educational standards. Bulk orders available for schools.',
-  },
-  {
-    id: '5',
-    name: 'Custom Branded Notebook',
-    description: 'Notebooks with your logo and branding.',
-    image: PLACEHOLDER_IMAGE,
-    fullDescription:
-      'Custom printing available for corporate branding. Minimum order quantities apply.',
+      'Account books for business and institutional use. Suitable for ledger entries and record-keeping. Contact us for page options and bulk orders.',
   },
 ];
 

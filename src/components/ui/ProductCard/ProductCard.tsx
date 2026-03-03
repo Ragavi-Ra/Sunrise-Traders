@@ -17,7 +17,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
       viewport={{ once: true, margin: '-5%' }}
       transition={{ duration: 0.3 }}
       whileHover={{ y: -0.25, transition: { duration: 0.2 } }}
-      className="flex flex-col overflow-hidden rounded-[var(--radius)] border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+      className="flex h-full flex-col overflow-hidden rounded-[var(--radius)] border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md"
     >
       <Link to={productPath(product.id)} className="block overflow-hidden">
         <img

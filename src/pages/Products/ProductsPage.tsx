@@ -14,6 +14,7 @@ export function ProductsPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-5%' }}
             transition={{ duration: 0.3, delay: i * 0.05 }}
+            className="flex"
           >
             <ProductCard product={product} />
           </motion.div>
