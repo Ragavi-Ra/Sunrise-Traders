@@ -1,0 +1,32 @@
+---
+description: Responsive design, fluid layout, and coding standards for this project
+alwaysApply: true
+---
+
+# Project standards
+
+Apply these in every prompt unless the user says otherwise.
+
+## Styling & layout
+
+- **No `px`.** Use only: `rem`, `em`, `%`, `vh`, `vw`, `clamp()`, `min()`, `max()`.
+- Layout must be **fluid and responsive**. Avoid fixed widths/heights; prefer relative units and flex/grid.
+- Use **responsive typography** with `clamp()` (e.g. `clamp(1rem, 2vw, 1.5rem)`).
+- Use the existing **design system**: `src/styles/variables.css` (spacing scale, typography, colors) and Tailwind theme in `tailwind.config.js`.
+- Use **container-based layout**: `.container-fluid` and `--content-gutter` for page width and padding.
+- **Accessibility**: semantic HTML, focus-visible states, sufficient color contrast.
+
+## React & TypeScript
+
+- **Functional components only.** Strict typing for props; no `any`.
+- **Path alias:** use `@/` for imports (e.g. `@/components`, `@/features`).
+- Keep components **small and single-responsibility**. Extract logic into custom hooks.
+- **No API calls in UI components.** Put API calls in `services/`; use hooks for side effects.
+- **Lazy load** pages with `React.lazy` and `Suspense`.
+
+## Architecture
+
+- **Feature-based:** page-specific code in `pages/`, feature logic in `features/`, shared UI in `components/ui`, layout in `components/layout`.
+- **Separation of concerns:** UI layer, state (hooks), API (services). No business logic in presentational components.
+- Use **barrel exports** (`index.ts`) for public API of folders.
+- Follow **SOLID** and consistent naming; avoid deep nesting.
